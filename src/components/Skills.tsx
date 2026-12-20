@@ -7,17 +7,26 @@ export default function Skills() {
       <p className="section-label"><IconZap />My Skills</p>
 
       <ul className="skill-grid">
-        {skills.map((skill) => {
-          const Icon = skill.icon;
-          return (
-            <li key={skill.name} className="skill-badge">
-              <span className="skill-icon" style={{ color: skill.color }}>
-                <Icon size={14} />
+        {skills.map((skill) => (
+          <li key={skill.name} className="skill-badge">
+            {"logo" in skill ? (
+              <span className="skill-icon">
+                {/* eslint-disable-next-line @next/next/no-img-element -- static local SVG, nothing to optimise */}
+                <img
+                  src={skill.logo}
+                  alt=""
+                  className={`skill-logo${skill.wide ? " skill-logo-wide" : ""}${skill.mono ? " skill-logo-mono" : ""}`}
+                />
               </span>
-              <span>{skill.name}</span>
-            </li>
-          );
-        })}
+            ) : (
+              <span className="skill-icon" style={{ color: skill.color }}>
+                <skill.icon size={14} />
+              </span>
+            )}
+            {/* A wordmark already spells the name, so keep the text for screen readers only */}
+            <span className={"logo" in skill && skill.wide ? "sr-only" : undefined}>{skill.name}</span>
+          </li>
+        ))}
       </ul>
     </section>
   );

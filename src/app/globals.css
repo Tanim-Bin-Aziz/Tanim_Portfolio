@@ -776,6 +776,21 @@ body {
   display: inline-flex;
 }
 
+.skill-logo {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+}
+
+.skill-logo-wide {
+  width: auto;
+  height: 12px;
+}
+
+:root[data-theme="light"] .skill-logo-mono {
+  filter: brightness(0);
+}
+
 /* ============================================================
    FOOTER
    ============================================================ */

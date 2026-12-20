@@ -27,3 +27,5 @@
 - Prefers animated icon-based switching for theme selection over toggle/slider controls — wants the icon itself to animate when changing themes. Confidence: 0.65
 - Prefers plain, static CSS backgrounds (soft brand-colored gradient) over novelty animated canvas effects — asked for a pointer-reactive ASCII mouse-trail backdrop to be removed entirely in favor of a simple gradient. Confidence: 0.55
 - Prefers subdued, very dark, low-saturation color treatments in dark mode — pushed back on a bright lavender gradient top, wanting "very low color, not bright, dark dark", i.e. barely-there tinted glows over vivid accent blocks. Confidence: 0.6
+- Prefers AI-generated overviews and summaries to accurately reflect current employment details, treating the user's stated current employer as authoritative over stale or conflicting data entries. Confidence: 0.7
+- Prefers strictly sequential, non-overlapping work experience timelines ordered chronologically — full-time roles should start after internships end rather than overlapping. Confidence: 0.8

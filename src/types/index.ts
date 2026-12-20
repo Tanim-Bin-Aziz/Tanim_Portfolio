@@ -1,10 +1,16 @@
 import type { LucideIcon } from "lucide-react";
 
-export interface Skill {
-  name: string;
-  color: string;
-  icon: LucideIcon;
-}
+/** Either a brand logo from /public/logos, or a tinted lucide icon. */
+export type Skill = { name: string } & (
+  | {
+      logo: string;
+      /** White logo: rendered black on the light theme. */
+      mono?: boolean;
+      /** Wordmark logo: keeps its aspect ratio and replaces the visible name. */
+      wide?: boolean;
+    }
+  | { icon: LucideIcon; color: string }
+);
 
 export interface Project {
   name: string;

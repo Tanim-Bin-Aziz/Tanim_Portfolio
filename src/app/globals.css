@@ -19,6 +19,7 @@
   --grid-line: rgba(255, 255, 255, 0.028);
   --accent: #a78bfa;
   --accent-soft: rgba(167, 139, 250, 0.14);
+  --green: #4ade80;
   --red: #f87171;
   --red-soft: rgba(248, 113, 113, 0.14);
   --red-border: rgba(248, 113, 113, 0.38);
@@ -46,6 +47,7 @@
   --grid-line: rgba(0, 0, 0, 0.04);
   --accent: #7c3aed;
   --accent-soft: rgba(124, 58, 237, 0.12);
+  --green: #15803d;
   --red: #dc2626;
   --red-soft: rgba(220, 38, 38, 0.1);
   --red-border: rgba(220, 38, 38, 0.3);
@@ -337,46 +339,166 @@ body {
 /* ============================================================
    EXPERIENCE
    ============================================================ */
-.exp-item {
-  display: grid;
-  grid-template-columns: 20px 1fr;
-  gap: 0 12px;
-  margin-bottom: 28px;
-}
-
-.exp-timeline {
+/* Trace rows, modelled on the shadcn/ui Trace component */
+.trace {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  padding-top: 6px;
+  gap: 14px;
+  margin-bottom: 20px;
 }
 
-.exp-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  border: 2px solid var(--text-muted);
-  flex-shrink: 0;
+.trace-item {
+  --trace-color: var(--text-primary);
+  --trace-icon-color: var(--text-muted);
 }
 
-.exp-line {
-  width: 1px;
-  flex: 1;
-  background: var(--border);
-  margin-top: 6px;
+.trace-item-alert {
+  --trace-color: var(--text-primary);
+  --trace-icon-color: var(--text-primary);
 }
 
-.exp-head {
+.trace-trigger {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 8px;
   flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px 12px;
+  width: 100%;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
 }
 
-.exp-company {
+.trace-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.trace-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: var(--trace-icon-color);
+  transition: color 0.2s ease;
+}
+
+.trace-title {
   font-weight: 600;
   font-size: 15px;
+  color: var(--trace-color);
+}
+
+/* Completed roles: green check, also on hover */
+.trace-item:not(.trace-item-alert) .trace-icon:not(.trace-chevron) {
+  color: var(--green);
+}
+
+/* `rotate` rather than `transform`, so the reduced-motion reset keeps the open state visible */
+.trace-chevron {
+  margin-left: -4px;
+  transition: rotate 0.2s ease, color 0.2s ease;
+}
+
+.trace-trigger[aria-expanded="true"] .trace-chevron {
+  rotate: 90deg;
+}
+
+.trace-trigger:hover .trace-icon {
+  color: var(--trace-color);
+}
+
+/* Height animation: 0fr -> 1fr */
+.trace-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.2s ease, visibility 0.2s;
+}
+
+.trace-content.open {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.trace-content-clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.trace-content-inner {
+  margin: 8px 0 4px 7.5px;
+  padding-left: 16px;
+  border-left: 1px solid var(--border);
+}
+
+/* Rows stream in one by one, each title getting a single shimmer sweep */
+.reveal-visible .trace-item {
+  animation: trace-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(200ms + var(--trace-step, 0) * 220ms);
+}
+
+.reveal-visible .trace-title {
+  background: linear-gradient(
+      100deg,
+      var(--trace-color) 40%,
+      color-mix(in srgb, var(--trace-color) 30%, transparent) 50%,
+      var(--trace-color) 60%
+    )
+    0 0 / 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: trace-shimmer 1.4s linear both;
+  animation-delay: calc(300ms + var(--trace-step, 0) * 220ms);
+}
+
+/* The error prints after its row has arrived */
+.reveal-visible .exp-terminal-error {
+  animation: trace-in 0.3s ease both;
+  animation-delay: 900ms;
+}
+
+/* The classified title keeps glowing left to right */
+.reveal-visible .trace-item-alert .trace-title {
+  background-image: linear-gradient(
+    100deg,
+    var(--trace-color) 40%,
+    color-mix(in srgb, var(--trace-color) 30%, transparent) 50%,
+    var(--trace-color) 60%
+  );
+  animation: trace-shimmer 3s linear 300ms infinite both;
+}
+
+@keyframes trace-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+@keyframes trace-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-visible .trace-item,
+  .reveal-visible .trace-title,
+  .reveal-visible .trace-item-alert .trace-title,
+  .reveal-visible .exp-terminal-error {
+    animation: none;
+  }
 }
 
 .exp-period {
@@ -388,7 +510,7 @@ body {
 .exp-role {
   color: var(--text-muted);
   font-size: 13px;
-  margin: 2px 0 10px;
+  margin: 0 0 10px;
 }
 
 .exp-tag {
@@ -404,7 +526,30 @@ body {
   border: 1px solid var(--red-border);
   border-radius: 4px;
   padding: 1px 6px;
-  margin: 10px 0 8px;
+  margin: 0;
+}
+
+.exp-terminal {
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 8px;
+  padding: 6px 10px;
+  background: var(--bg-pill);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--accent);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.exp-terminal p {
+  margin: 0;
+}
+
+.exp-terminal .exp-terminal-error {
+  color: var(--red);
 }
 
 .exp-title {

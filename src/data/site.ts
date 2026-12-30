@@ -10,7 +10,7 @@ export const site = {
   location: "Dhaka, Bangladesh",
   timeZone: "Asia/Dhaka",
   timeZoneLabel: "GMT+6",
-  avatar: "/images/tanim-bin-aziz.webp",
+  avatar: "/images/tanim-bin-aziz-avatar.webp",
   github: profile.github,
   website: profile.blog,
   publicRepos: profile.publicRepos,

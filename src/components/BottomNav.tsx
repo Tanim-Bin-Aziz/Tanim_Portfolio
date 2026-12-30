@@ -11,22 +11,18 @@ import {
 const preventJump = (e: MouseEvent) => e.preventDefault();
 
 export default function BottomNav() {
-  const [active, setActive] = useState<string>("home");
+  const [active, setActive] = useState<"home" | "projects">("home");
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        });
-      },
-      { rootMargin: "-40% 0px -55% 0px", threshold: 0 }
-    );
+    const projects = document.getElementById("projects");
+    if (!projects) return;
 
-    ["home", "projects"].forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
+    // The huge top margin keeps Projects active below it; only scrolling back above it returns to Home.
+    const observer = new IntersectionObserver(
+      (entries) => setActive(entries[entries.length - 1].isIntersecting ? "projects" : "home"),
+      { rootMargin: "99999px 0px -55% 0px" }
+    );
+    observer.observe(projects);
 
     return () => observer.disconnect();
   }, []);

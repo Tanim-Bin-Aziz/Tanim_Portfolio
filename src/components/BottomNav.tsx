@@ -1,11 +1,14 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import {
   IconDownload,
   IconHome,
   IconFolder,
 } from "@/components/icons";
+
+// SmoothScroll (Lenis) animates to the anchor; this only stops the native instant jump.
+const preventJump = (e: MouseEvent) => e.preventDefault();
 
 export default function BottomNav() {
   const [active, setActive] = useState<string>("home");
@@ -28,17 +31,13 @@ export default function BottomNav() {
     return () => observer.disconnect();
   }, []);
 
-  const scrollTo = useCallback((id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-  }, []);
-
   return (
     <nav className="nav-pill" aria-label="Section navigation">
       <a
         href="#home"
         className={`nav-btn${active === "home" ? " active" : ""}`}
         aria-label="Home"
-        onClick={(e) => { e.preventDefault(); scrollTo("home"); }}
+        onClick={preventJump}
       >
         <span className="nav-btn-bg" aria-hidden />
         <IconHome />
@@ -48,7 +47,7 @@ export default function BottomNav() {
         href="#projects"
         className={`nav-btn${active === "projects" ? " active" : ""}`}
         aria-label="Projects"
-        onClick={(e) => { e.preventDefault(); scrollTo("projects"); }}
+        onClick={preventJump}
       >
         <span className="nav-btn-bg" aria-hidden />
         <IconFolder />

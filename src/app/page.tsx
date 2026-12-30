@@ -7,6 +7,7 @@ import Header from "@/components/Header";
 import Projects from "@/components/Projects";
 import RevealScript from "@/components/RevealScript";
 import Skills from "@/components/Skills";
+import SmoothScroll from "@/components/SmoothScroll";
 
 export default function Page() {
   return (
@@ -23,6 +24,7 @@ export default function Page() {
 
       <BottomNav />
       <RevealScript />
+      <SmoothScroll />
     </div>
   );
 }

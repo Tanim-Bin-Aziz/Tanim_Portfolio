@@ -20,5 +20,5 @@ export const site = {
 export const socials: SocialLink[] = [
   { label: "GitHub", href: profile.github },
   { label: "LinkedIn", href: "https://linkedin.com/in/tanimbinaziz" },
-  { label: "Email", href: "mailto:hello@tanimbinazi145@gmail.com" },
+  { label: "Email", href: "mailto:tanimbinaziz145@gmail.com" },
 ];

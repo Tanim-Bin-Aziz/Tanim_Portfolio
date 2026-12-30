@@ -6,15 +6,9 @@ const { profile } = githubSnapshot;
 export const site = {
   name: profile.name,
   role: "Software Engineer",
-  company: profile.company,
   location: "Dhaka, Bangladesh",
-  timeZone: "Asia/Dhaka",
-  timeZoneLabel: "GMT+6",
   avatar: "/images/tanim-bin-aziz-avatar.webp",
-  github: profile.github,
   website: profile.blog,
-  publicRepos: profile.publicRepos,
-  followers: profile.followers,
 };
 
 export const socials: SocialLink[] = [

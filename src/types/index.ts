@@ -67,21 +67,9 @@ export interface GithubProfile {
   following: number;
 }
 
-export interface GithubRepo {
-  name: string;
-  url: string;
-  homepage: string | null;
-  language: string | null;
-  description: string | null;
-  stars: number;
-  pushedAt: string;
-  topics: string[];
-}
-
 export interface GithubSnapshot {
   generatedAt: string;
   profile: GithubProfile;
   totalContributions: number;
   contributions: ContributionDay[];
-  repos: GithubRepo[];
 }

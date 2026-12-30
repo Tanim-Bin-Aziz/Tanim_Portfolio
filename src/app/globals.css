@@ -96,70 +96,9 @@ body {
   transform: translateY(0);
 }
 
-.reveal-scale {
-  opacity: 0;
-  transform: scale(0.92);
-  transition:
-    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-
-.reveal-scale.reveal-visible {
-  opacity: 1;
-  transform: scale(1);
-}
-
-.reveal-left {
-  opacity: 0;
-  transform: translateX(-24px);
-  transition:
-    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-
-.reveal-left.reveal-visible {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-.reveal-right {
-  opacity: 0;
-  transform: translateX(24px);
-  transition:
-    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-
-.reveal-right.reveal-visible {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-/* Stagger children */
-.reveal-stagger > * {
-  opacity: 0;
-  transform: translateY(16px);
-  transition:
-    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: calc(var(--reveal-delay, 0ms) + var(--stagger-index, 0) * 80ms);
-}
-
-.reveal-stagger.reveal-visible > * {
-  opacity: 1;
-  transform: translateY(0);
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
-  .reveal,
-  .reveal-scale,
-  .reveal-left,
-  .reveal-right,
-  .reveal-stagger > * {
+  .reveal {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     opacity: 1 !important;
@@ -245,14 +184,6 @@ body {
   margin-bottom: 0;
 }
 
-.underline-link {
-  color: var(--text-primary);
-  font-weight: 500;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-thickness: 1px;
-}
-
 /* ============================================================
    HEADER
    ============================================================ */
@@ -295,10 +226,6 @@ body {
   color: var(--text-muted);
   font-size: 13px;
   flex-wrap: wrap;
-}
-
-.meta-dot {
-  margin: 0 2px;
 }
 
 /* ============================================================
@@ -820,13 +747,6 @@ body {
   border: 1px solid var(--border);
   border-radius: 9999px;
   z-index: 50;
-}
-
-.nav-divider {
-  width: 1px;
-  height: 20px;
-  background: var(--border);
-  margin: 0 4px;
 }
 
 .nav-btn {

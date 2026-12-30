@@ -19,9 +19,8 @@ async function getJson(url) {
   return res.json();
 }
 
-const [profile, repos, contributions] = await Promise.all([
+const [profile, contributions] = await Promise.all([
   getJson(`https://api.github.com/users/${USERNAME}`),
-  getJson(`https://api.github.com/users/${USERNAME}/repos?per_page=100&sort=updated`),
   getJson(`https://github-contributions-api.jogruber.de/v4/${USERNAME}?y=last`),
 ]);
 
@@ -42,23 +41,11 @@ const snapshot = {
   },
   totalContributions: contributions.total.lastYear,
   contributions: contributions.contributions,
-  repos: repos
-    .filter((repo) => !repo.fork && repo.name !== USERNAME)
-    .map((repo) => ({
-      name: repo.name,
-      url: repo.html_url,
-      homepage: repo.homepage || null,
-      language: repo.language,
-      description: repo.description,
-      stars: repo.stargazers_count,
-      pushedAt: repo.pushed_at,
-      topics: repo.topics ?? [],
-    })),
 };
 
 await mkdir(dirname(OUT), { recursive: true });
 await writeFile(OUT, `${JSON.stringify(snapshot, null, 2)}\n`);
 
 console.log(
-  `Synced ${snapshot.repos.length} repos and ${snapshot.contributions.length} contribution days -> ${OUT}`
+  `Synced ${snapshot.contributions.length} contribution days -> ${OUT}`
 );

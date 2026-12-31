@@ -1,5 +1,5 @@
-import Image from "next/image";
 import { site } from "@/data/site";
+import AvatarViewer from "@/components/AvatarViewer";
 import { IconPin } from "@/components/icons";
 import SocialLinks from "@/components/SocialLinks";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -10,7 +10,7 @@ export default function Header() {
       <ThemeToggle />
 
       <div className="header-top">
-        <Image className="avatar" src={site.avatar} alt={site.name} width={80} height={80} priority />
+        <AvatarViewer />
 
         <div>
           <h1 className="name">{site.name}</h1>

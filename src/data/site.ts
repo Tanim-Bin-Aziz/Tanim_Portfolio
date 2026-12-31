@@ -8,6 +8,7 @@ export const site = {
   role: "Software Engineer",
   location: "Dhaka, Bangladesh",
   avatar: "/images/tanim-bin-aziz-avatar.webp",
+  avatarFull: { src: "/images/tanim-bin-aziz-full.webp", width: 1165, height: 1350 },
   website: profile.blog,
 };
 
